@@ -1,0 +1,15 @@
+[gd_scene load_steps=4 format=3 uid="uid://c02qejih2d21n"]
+
+[ext_resource type="Texture2D" uid="uid://rbr4ti11sfii" path="res://entities/snake/green.png" id="1_arow0"]
+[ext_resource type="Script" uid="uid://s40fjm0otuka" path="res://entities/snake/snake.gd" id="1_xpsxf"]
+[ext_resource type="Script" uid="uid://d4nuu3dbc6qei" path="res://entities/snake/PlayerInputComponent.gd" id="3_62524"]
+
+[node name="Snake" type="Node2D"]
+script = ExtResource("1_xpsxf")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_arow0")
+
+[node name="PlayerInputComponent" type="Node" parent="."]
+script = ExtResource("3_62524")
+metadata/_custom_type_script = "uid://d4nuu3dbc6qei"

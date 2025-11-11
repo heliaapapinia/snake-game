@@ -1,0 +1,28 @@
+[gd_scene load_steps=7 format=3 uid="uid://dk6p7w30qri3b"]
+
+[ext_resource type="Script" uid="uid://cxax7gelj62gg" path="res://scenes/Game.gd" id="1_lnu2h"]
+[ext_resource type="Texture2D" uid="uid://sbroxnfbu5lr" path="res://art/BG_Tile.png" id="2_iywne"]
+[ext_resource type="Script" uid="uid://r06vk7lpt6dl" path="res://snake.gd" id="2_lbhrr"]
+[ext_resource type="Script" uid="uid://cxax387jroxyp" path="res://PlayerInputComponent.gd" id="3_iywne"]
+[ext_resource type="Script" uid="uid://cwxi1pcub4x1m" path="res://Food.gd" id="5_iywne"]
+[ext_resource type="Texture2D" uid="uid://crwp8fm60rk8l" path="res://art/Apple.png" id="6_p57ef"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_lnu2h")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_iywne")
+
+[node name="Snake" type="Node2D" parent="."]
+script = ExtResource("2_lbhrr")
+
+[node name="PlayerInputComponent" type="Node" parent="Snake"]
+script = ExtResource("3_iywne")
+
+[node name="Food" type="Node2D" parent="."]
+script = ExtResource("5_iywne")
+apple_tex = ExtResource("6_p57ef")
+
+[node name="Sprite2D" type="Sprite2D" parent="Food"]

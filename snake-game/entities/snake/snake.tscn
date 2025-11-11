@@ -1,0 +1,62 @@
+[gd_scene load_steps=4 format=3 uid="uid://c02qejih2d21n"]
+
+[ext_resource type="Texture2D" uid="uid://wua3k7j2mw65" path="res://entities/snake/17180406.png" id="2_xpsxf"]
+
+[sub_resource type="GDScript" id="GDScript_arow0"]
+script/source = "extends Node2D
+class_name Snake
+
+@export var cell_size: int = 32
+@export var move_interval: float = 0.12  # هر چند ثانیه یک قدم
+var direction: Vector2 = Vector2.RIGHT
+var _accum: float = 0.0
+
+func _ready() -> void:
+	$PlayerInputComponent.connect(\"input_detected\", Callable(self, \"_on_input\"))
+	# شروع روی گرید
+	position = position.snapped(Vector2(cell_size, cell_size))
+	set_process(true)
+
+func _process(delta: float) -> void:
+	_accum += delta
+	if _accum >= move_interval:
+		_accum = 0.0
+		_move_step()
+
+func _on_input(new_direction: Vector2) -> void:
+	# جلوگیری از حرکت ۱۸۰ درجه‌ای
+	if new_direction != -direction:
+		direction = new_direction
+
+func _move_step() -> void:
+	position += direction * cell_size
+	# چسباندن به گرید، اگر لازم شد:
+	position = position.snapped(Vector2(cell_size, cell_size))
+"
+
+[sub_resource type="GDScript" id="GDScript_rehc7"]
+script/source = "extends Node
+signal input_detected(direction: Vector2)
+
+func _unhandled_input(event):
+	if event.is_action_pressed(\"ui_up\"):
+		emit_signal(\"input_detected\", Vector2.UP)
+	elif event.is_action_pressed(\"ui_down\"):
+		emit_signal(\"input_detected\", Vector2.DOWN)
+	elif event.is_action_pressed(\"ui_left\"):
+		emit_signal(\"input_detected\", Vector2.LEFT)
+	elif event.is_action_pressed(\"ui_right\"):
+		emit_signal(\"input_detected\", Vector2.RIGHT)
+"
+
+[node name="Snake" type="Node2D"]
+script = SubResource("GDScript_arow0")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(26.75, 22.624998)
+scale = Vector2(0.08691406, 0.0678711)
+texture = ExtResource("2_xpsxf")
+
+[node name="PlayerInputComponent" type="Node" parent="."]
+script = SubResource("GDScript_rehc7")
+metadata/_custom_type_script = "uid://cxax387jroxyp"

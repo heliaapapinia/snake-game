@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://cfvh3bw24k8ok"]
+
+[ext_resource type="Texture2D" uid="uid://b7nlm05k8ejqn" path="res://entities/food/Apple-Emoji-PNG.png" id="1_4x0bu"]
+
+[node name="Snake" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(54, 55.249996)
+scale = Vector2(0.08203125, 0.08349609)
+texture = ExtResource("1_4x0bu")
